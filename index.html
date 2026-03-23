@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Rahi Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --teal: #0f7b6c;
+    --teal-light: #14a38b;
+    --teal-dark: #095f54;
+    --gold: #c9a84c;
+    --gold-light: #e8c876;
+    --cream: #faf6f0;
+    --dark: #1a1a2e;
+    --text: #2d3748;
+    --muted: #718096;
+    --white: #ffffff;
+    --red: #e53e3e;
+    --success: #38a169;
+    --border: #e2e8f0;
+    --shadow: 0 4px 24px rgba(15,123,108,0.12);
+    --shadow-lg: 0 8px 48px rgba(15,123,108,0.18);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ====== PAGES ====== */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ====== LANDING PAGE ====== */
+  #landing {
+    background: linear-gradient(135deg, #0a4f45 0%, #0f7b6c 40%, #14a38b 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  #landing::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+    pointer-events: none;
+  }
+  #landing::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    pointer-events: none;
+  }
+
+  .clinic-logo-area {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease both;
+  }
+  .clinic-emblem {
+    width: 90px; height: 90px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.2);
+  }
+  .clinic-emblem svg { width: 50px; height: 50px; }
+  .clinic-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .clinic-tagline {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .landing-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.8s 0.2s ease both;
+    text-align: center;
+  }
+  .landing-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .landing-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  .share-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    border: 2px dashed var(--border);
+  }
+  .share-card-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .btn-share {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.22s;
+    border: none;
+    margin-bottom: 10px;
+    justify-content: center;
+  }
+  .btn-share:last-child { margin-bottom: 0; }
+  .link-box-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 2px solid var(--teal);
+    border-radius: 12px;
+    padding: 4px 4px 4px 14px;
+    margin-bottom: 10px;
+  }
+  .link-box {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: transparent;
+    cursor: text;
+    min-width: 0;
+  }
+  .link-copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .link-copy-btn:hover { background: var(--teal-dark); }
+  .link-copy-btn.copied { background: var(--success); }
+  .btn-whatsapp {
+    background: #25D366;
+    color: var(--white);
+  }
+  .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37,211,102,0.35); }
+
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 20px 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    justify-content: center;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15,123,108,0.35);
+  }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .btn-outline:hover {
+    background: var(--teal);
+    color: var(--white);
+  }
+
+  /* ====== APPOINTMENT PAGE ====== */
+  #appointment { background: var(--cream); }
+
+  .appt-banner {
+    background: linear-gradient(135deg, #0a4f45 0%, #0f7b6c 60%, #14a38b 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .appt-banner::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+  }
+  .appt-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .banner-inner {
+    display: flex;
+    align-items: center;
+    padding: 24px 32px;
+    position: relative;
+    z-index: 1;
+    gap: 20px;
+  }
+  .banner-emblem {
+    width: 64px; height: 64px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.25);
+  }
+  .banner-emblem svg { width: 34px; height: 34px; }
+  .banner-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .banner-text p {
+    color: rgba(255,255,255,0.72);
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin-top: 3px;
+  }
+  .banner-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot-live {
+    width: 7px; height: 7px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  .appt-body {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .token-bar {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--teal);
+  }
+  .token-bar-text { font-size: 0.88rem; color: var(--muted); }
+  .token-bar-text strong { color: var(--text); font-size: 1rem; }
+  .token-slots {
+    display: flex;
+    gap: 4px;
+  }
+  .slot-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .slot-dot.filled { background: var(--teal); }
+  .slot-dot.full { background: var(--red); }
+
+  .appt-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .appt-form h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .appt-form .sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+  }
+
+  .form-section {
+    margin-bottom: 20px;
+  }
+  .form-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .form-label span { color: var(--red); }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15,123,108,0.1);
+  }
+
+  .select-wrapper {
+    position: relative;
+  }
+  .select-wrapper::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .slot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .slot-btn {
+    padding: 10px 6px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    font-size: 0.82rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-weight: 500;
+  }
+  .slot-btn:hover { border-color: var(--teal); color: var(--teal); background: rgba(15,123,108,0.05); }
+  .slot-btn.selected { border-color: var(--teal); background: var(--teal); color: var(--white); }
+  .slot-btn.taken { background: #f7f7f7; color: #ccc; cursor: not-allowed; border-color: #eee; text-decoration: line-through; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .btn-cancel {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-cancel:hover { border-color: var(--red); color: var(--red); }
+  .btn-save {
+    flex: 2;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-save:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,123,108,0.3); }
+  .btn-save:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ====== SUCCESS MODAL ====== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,46,0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 40px 32px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    animation: popIn 0.35s ease both;
+  }
+  .modal-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, #d4edda, #a8e6cf);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+  }
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; line-height: 1.6; }
+  .token-badge {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: var(--white);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .token-badge .token-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+  .token-badge .token-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; line-height: 1; }
+  .token-badge .token-sub { font-size: 0.82rem; opacity: 0.8; margin-top: 4px; }
+  .appt-summary {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .appt-summary b { color: var(--teal); }
+
+  /* ====== FULL MODAL ====== */
+  #full-modal .modal-icon { background: linear-gradient(135deg, #fed7d7, #feb2b2); }
+
+  /* ====== DOCTOR PANEL ====== */
+  #doctor-login { background: var(--cream); }
+  #doctor-dashboard { background: var(--cream); }
+
+  .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0a4f45 0%, #0f7b6c 60%, #14a38b 100%);
+  }
+  .login-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 48px 40px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.6s ease both;
+  }
+  .login-card .clinic-logo-area { margin-bottom: 28px; }
+  .login-card .clinic-emblem { width: 70px; height: 70px; }
+  .login-card .clinic-name { font-size: 2rem; color: var(--dark); }
+  .login-card .clinic-tagline { color: var(--muted); }
+  .login-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+  .login-sub { color: var(--muted); font-size: 0.87rem; margin-bottom: 28px; }
+  .login-error {
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    color: var(--red);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  /* ====== DASHBOARD ====== */
+  .dash-header {
+    background: linear-gradient(135deg, #0a4f45 0%, #0f7b6c 60%, #14a38b 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .dash-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+  }
+  .dash-header-inner {
+    display: flex;
+    align-items: center;
+    padding: 20px 28px;
+    position: relative;
+    z-index: 1;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .dash-title {
+    flex: 1;
+  }
+  .dash-title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+  }
+  .dash-title p { color: rgba(255,255,255,0.7); font-size: 0.82rem; margin-top: 2px; }
+  .dash-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    padding: 8px 16px;
+    color: var(--white);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+  .btn-logout {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-logout:hover { background: rgba(255,255,255,0.28); }
+
+  .dash-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+  .dash-date-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .dash-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark);
+  }
+  .dash-date span { color: var(--teal); }
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+  .empty-state svg { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.3; }
+  .empty-state p { font-size: 1rem; }
+
+  .appt-table {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .table-head {
+    background: linear-gradient(90deg, var(--teal-dark), var(--teal));
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 1fr 100px;
+    padding: 14px 20px;
+    gap: 12px;
+  }
+  .table-head span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .table-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 1fr 100px;
+    padding: 16px 20px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: background 0.15s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .table-row:last-child { border-bottom: none; }
+  .table-row:hover { background: rgba(15,123,108,0.04); }
+  .token-chip {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: var(--white);
+    border-radius: 8px;
+    padding: 4px 0;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+  }
+  .cell-name { font-weight: 600; color: var(--dark); font-size: 0.95rem; }
+  .cell-phone { color: var(--muted); font-size: 0.88rem; }
+  .cell-doc { color: var(--teal); font-size: 0.88rem; font-weight: 500; }
+  .cell-time {
+    font-size: 0.82rem;
+    background: rgba(15,123,108,0.08);
+    color: var(--teal-dark);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-weight: 600;
+    display: inline-block;
+  }
+  .progress-bar-wrap {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .progress-bar-label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+  .progress-bar-label strong { color: var(--text); }
+  .progress-bar-track {
+    flex: 1;
+    height: 10px;
+    background: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    border-radius: 5px;
+    transition: width 0.5s ease;
+  }
+
+  /* ====== CLOSED MESSAGE ====== */
+  .closed-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,26,46,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .closed-overlay.open { display: flex; }
+  .closed-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 48px 36px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    animation: popIn 0.35s ease both;
+  }
+  .closed-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+  }
+  .closed-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+  .closed-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 8px; }
+  .closed-card .back-home {
+    margin-top: 24px;
+    width: 100%;
+  }
+
+  /* ====== ANIMATIONS ====== */
+  @keyframes fadeDown { from { opacity:0; transform: translateY(-20px); } to { opacity:1; transform: none; } }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: none; } }
+  @keyframes popIn { from { opacity:0; transform: scale(0.85); } to { opacity:1; transform: scale(1); } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .slot-grid { grid-template-columns: repeat(2,1fr); }
+    .table-head, .table-row { grid-template-columns: 50px 1fr 1fr 80px; }
+    .table-head span:nth-child(3), .table-row .cell-doc { display: none; }
+    .banner-badge { display: none; }
+    .dash-stats { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== LANDING PAGE ===================== -->
+<div id="landing" class="page active">
+  <div class="clinic-logo-area">
+    <div class="clinic-emblem">
+      <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M25 5C14 5 5 14 5 25s9 20 20 20 20-9 20-20S36 5 25 5z" fill="#0f7b6c" opacity="0.12"/>
+        <path d="M22 14h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#0f7b6c"/>
+        <circle cx="25" cy="25" r="18" stroke="#0f7b6c" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <div class="clinic-name">Dr. Rahi Clinic</div>
+    <div class="clinic-tagline">Caring for you, every step</div>
+  </div>
+
+  <div class="landing-card">
+    <h2>Book Your Appointment</h2>
+    <p>Share the booking link with patients via WhatsApp or copy it directly to your browser.</p>
+
+    <div class="share-card">
+      <div class="share-card-label">Share Booking Link</div>
+      <div class="link-box-wrap">
+        <input class="link-box" id="link-box" type="text" readonly onclick="this.select()" value="Loading link...">
+        <button class="link-copy-btn" id="copy-btn" onclick="copyLink()" title="Copy">
+          <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copy-label">Copy</span>
+        </button>
+      </div>
+      <button class="btn-share btn-whatsapp" onclick="shareWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Share via WhatsApp
+      </button>
+    </div>
+
+    <div class="divider">or open directly</div>
+
+    <button class="btn-primary" onclick="showPage('appointment')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Book Appointment
+    </button>
+    <button class="btn-outline" onclick="showPage('doctor-login')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Doctor's Panel
+    </button>
+  </div>
+</div>
+
+<!-- ===================== APPOINTMENT PAGE ===================== -->
+<div id="appointment" class="page">
+  <!-- Banner -->
+  <div class="appt-banner">
+    <div class="banner-inner">
+      <div class="banner-emblem">
+        <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 14h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#0f7b6c"/>
+          <circle cx="25" cy="25" r="18" stroke="#0f7b6c" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="banner-text">
+        <h1>Dr. Rahi Clinic</h1>
+        <p>Expert Care · Trusted Healing</p>
+      </div>
+      <div class="banner-badge">
+        <div class="dot-live"></div>
+        Accepting Today
+      </div>
+    </div>
+  </div>
+
+  <div class="appt-body">
+    <!-- Token availability bar -->
+    <div class="token-bar">
+      <div class="token-bar-text">
+        Today's Slots: <strong id="slots-left">10 available</strong>
+      </div>
+      <div class="token-slots" id="slot-dots"></div>
+    </div>
+
+    <!-- Form -->
+    <div class="appt-form">
+      <h2>New Appointment</h2>
+      <p class="sub">Fill in your details to confirm your visit</p>
+
+      <div class="form-section">
+        <label class="form-label">Doctor <span>*</span></label>
+        <div class="select-wrapper">
+          <select class="form-select" id="doc-select">
+            <option value="">— Select a Doctor —</option>
+            <option value="Dr. Rahi Sharma (General Physician)">Dr. Rahi Sharma — General Physician</option>
+            <option value="Dr. Priya Menon (Dermatologist)">Dr. Priya Menon — Dermatologist</option>
+            <option value="Dr. Arjun Patel (Orthopedic)">Dr. Arjun Patel — Orthopedic</option>
+            <option value="Dr. Sneha Kulkarni (Gynecologist)">Dr. Sneha Kulkarni — Gynecologist</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">Select Time Slot <span>*</span></label>
+        <div class="slot-grid" id="slot-grid"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-section" style="margin-bottom:0">
+          <label class="form-label">Patient Name <span>*</span></label>
+          <input class="form-input" type="text" id="patient-name" placeholder="Full name">
+        </div>
+        <div class="form-section" style="margin-bottom:0">
+          <label class="form-label">Age</label>
+          <input class="form-input" type="number" id="patient-age" placeholder="e.g. 32" min="1" max="120">
+        </div>
+      </div>
+
+      <div class="form-section" style="margin-top:20px">
+        <label class="form-label">Mobile Number <span>*</span></label>
+        <input class="form-input" type="tel" id="patient-phone" placeholder="+91 98765 43210" maxlength="15">
+      </div>
+
+      <div class="form-section">
+        <label class="form-label">Reason / Chief Complaint</label>
+        <input class="form-input" type="text" id="patient-reason" placeholder="e.g. Fever, Back pain, Routine checkup">
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-cancel" onclick="showPage('landing')">✕ Cancel</button>
+        <button class="btn-save" onclick="saveAppointment()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Confirm Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SUCCESS MODAL ===================== -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h2>Appointment Confirmed!</h2>
+    <p>Please save your token number. Show it at reception on arrival.</p>
+    <div class="token-badge">
+      <div class="token-label">Your Token Number</div>
+      <div class="token-num" id="modal-token">—</div>
+      <div class="token-sub" id="modal-date">Today's Appointment</div>
+    </div>
+    <div class="appt-summary" id="modal-summary"></div>
+    <button class="btn-primary" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<!-- ===================== FULL CLOSED MODAL ===================== -->
+<div class="closed-overlay" id="full-modal">
+  <div class="closed-card">
+    <div class="closed-icon">🚫</div>
+    <h2>Today's Appointments Closed</h2>
+    <p>We're sorry! All 10 appointment slots for today have been filled.</p>
+    <p>Please visit us again tomorrow or call the clinic to check availability.</p>
+    <p style="margin-top:12px; font-size:0.82rem; color:#999;">📞 +91-XXXX-XXXXXX &nbsp;|&nbsp; 🕘 Mon–Sat, 9 AM–6 PM</p>
+    <button class="btn-primary back-home" onclick="closeFullModal()">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ===================== DOCTOR LOGIN ===================== -->
+<div id="doctor-login" class="page">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="clinic-logo-area" style="text-align:center; margin-bottom:28px;">
+        <div class="clinic-emblem" style="margin:0 auto 14px;">
+          <svg viewBox="0 0 50 50" fill="none">
+            <path d="M22 14h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#0f7b6c"/>
+            <circle cx="25" cy="25" r="18" stroke="#0f7b6c" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="clinic-name" style="font-size:1.7rem; color:var(--dark);">Dr. Rahi Clinic</div>
+        <div class="clinic-tagline" style="color:var(--muted);">Doctor's Portal</div>
+      </div>
+
+      <p class="login-title">Welcome, Doctor</p>
+      <p class="login-sub">Sign in to view today's appointments</p>
+
+      <div class="login-error" id="login-error">Incorrect username or password. Please try again.</div>
+
+      <div class="form-section">
+        <label class="form-label">Username</label>
+        <input class="form-input" type="text" id="login-user" placeholder="doctor username" value="">
+      </div>
+      <div class="form-section">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" id="login-pass" placeholder="••••••••" value="">
+      </div>
+      <div style="margin-top:4px; margin-bottom:20px; font-size:0.78rem; color:var(--muted);">Demo credentials: <b>drrahi</b> / <b>clinic123</b></div>
+      <button class="btn-primary" onclick="doctorLogin()">Sign In →</button>
+      <button class="btn-outline" style="margin-top:10px" onclick="showPage('landing')">← Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DOCTOR DASHBOARD ===================== -->
+<div id="doctor-dashboard" class="page">
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="banner-emblem" style="width:52px;height:52px;background:rgba(255,255,255,0.9);">
+          <svg viewBox="0 0 50 50" fill="none" width="30" height="30">
+            <path d="M22 14h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#0f7b6c"/>
+            <circle cx="25" cy="25" r="18" stroke="#0f7b6c" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="dash-title">
+          <h1>Dr. Rahi Clinic</h1>
+          <p>Today's Appointments — Read Only View</p>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="stat-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span id="dash-count">0 patients</span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="showPage('landing')">Logout</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <div class="dash-date-bar">
+      <div class="dash-date">Appointments for <span id="dash-date-text"></span></div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <span class="progress-bar-label">Capacity: <strong id="bar-label">0/10</strong></span>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="bar-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="dash-empty" class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="4" width="18" height="18" rx="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <p>No appointments booked yet for today.</p>
+    </div>
+
+    <div class="appt-table" id="dash-table" style="display:none;">
+      <div class="table-head">
+        <span>Token</span>
+        <span>Patient</span>
+        <span>Doctor</span>
+        <span>Time Slot</span>
+        <span>Phone</span>
+      </div>
+      <div id="dash-rows"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+const MAX_TOKENS = 10;
+const STORAGE_KEY = 'drrahi_appts_' + new Date().toDateString();
+const TIME_SLOTS = [
+  '9:00 AM','9:30 AM','10:00 AM','10:30 AM',
+  '11:00 AM','11:30 AM','12:00 PM','2:00 PM',
+  '3:00 PM','4:00 PM'
+];
+
+function getAppointments() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) { return []; }
+}
+function saveAppointments(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+let selectedSlot = null;
+
+// ===================== PAGE ROUTING =====================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'appointment') initAppointmentPage();
+  if (id === 'doctor-dashboard') renderDashboard();
+}
+
+// ===================== SHARE LINK FUNCTIONS =====================
+function getBookingURL() {
+  return window.location.href.split('?')[0] + '?page=appointment';
+}
+
+function copyLink() {
+  const url = getBookingURL();
+  const box = document.getElementById('link-box');
+  const btn = document.getElementById('copy-btn');
+  const label = document.getElementById('copy-label');
+
+  // Try modern clipboard API first
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      showCopied(btn, label);
+    }).catch(() => fallbackCopy(box, btn, label));
+  } else {
+    fallbackCopy(box, btn, label);
+  }
+}
+
+function fallbackCopy(box, btn, label) {
+  box.select();
+  box.setSelectionRange(0, 99999);
+  try {
+    document.execCommand('copy');
+    showCopied(btn, label);
+  } catch(e) {
+    // Already selected — user can manually Ctrl+C
+    label.textContent = 'Press Ctrl+C';
+    setTimeout(() => { label.textContent = 'Copy'; }, 3000);
+  }
+}
+
+function showCopied(btn, label) {
+  btn.classList.add('copied');
+  label.textContent = '✓ Copied!';
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    label.textContent = 'Copy';
+  }, 2500);
+}
+
+function shareWhatsApp() {
+  const url = getBookingURL();
+  const msg = encodeURIComponent('👋 Book your appointment at Dr. Rahi Clinic easily! Click the link below to choose your doctor and time slot:\n\n' + url);
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+
+window.onload = function() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('page') === 'appointment') showPage('appointment');
+  renderSlotDots();
+  // Populate link box with actual URL
+  const box = document.getElementById('link-box');
+  if (box) box.value = getBookingURL();
+};
+
+// ===================== APPOINTMENT PAGE INIT =====================
+function initAppointmentPage() {
+  const appts = getAppointments();
+
+  // Check if full before showing form
+  if (appts.length >= MAX_TOKENS) {
+    document.getElementById('full-modal').classList.add('open');
+    return;
+  }
+
+  selectedSlot = null;
+  renderSlotDots();
+  renderSlotGrid();
+  // Clear form
+  ['doc-select','patient-name','patient-age','patient-phone','patient-reason'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function renderSlotDots() {
+  const appts = getAppointments();
+  const n = appts.length;
+  const container = document.getElementById('slot-dots');
+  if (!container) return;
+  container.innerHTML = '';
+  for (let i = 0; i < MAX_TOKENS; i++) {
+    const d = document.createElement('div');
+    d.className = 'slot-dot' + (i < n ? (n >= MAX_TOKENS ? ' full' : ' filled') : '');
+    container.appendChild(d);
+  }
+  const left = document.getElementById('slots-left');
+  if (left) {
+    const rem = MAX_TOKENS - n;
+    left.textContent = rem > 0 ? rem + ' slot' + (rem > 1 ? 's' : '') + ' available' : 'Full for today';
+    left.style.color = rem === 0 ? 'var(--red)' : 'var(--text)';
+  }
+}
+
+function renderSlotGrid() {
+  const appts = getAppointments();
+  const takenSlots = appts.map(a => a.slot);
+  const grid = document.getElementById('slot-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  TIME_SLOTS.forEach(slot => {
+    const btn = document.createElement('button');
+    const taken = takenSlots.includes(slot);
+    btn.className = 'slot-btn' + (taken ? ' taken' : '') + (slot === selectedSlot ? ' selected' : '');
+    btn.textContent = slot;
+    btn.disabled = taken;
+    if (!taken) btn.onclick = () => selectSlot(slot);
+    grid.appendChild(btn);
+  });
+}
+
+function selectSlot(slot) {
+  selectedSlot = slot;
+  renderSlotGrid();
+}
+
+// ===================== SAVE APPOINTMENT =====================
+function saveAppointment() {
+  const doc = document.getElementById('doc-select').value.trim();
+  const name = document.getElementById('patient-name').value.trim();
+  const phone = document.getElementById('patient-phone').value.trim();
+  const age = document.getElementById('patient-age').value.trim();
+  const reason = document.getElementById('patient-reason').value.trim();
+
+  if (!doc) return alert('Please select a doctor.');
+  if (!selectedSlot) return alert('Please select a time slot.');
+  if (!name) return alert('Please enter patient name.');
+  if (!phone || phone.length < 7) return alert('Please enter a valid mobile number.');
+
+  const appts = getAppointments();
+  if (appts.length >= MAX_TOKENS) {
+    document.getElementById('full-modal').classList.add('open');
+    return;
+  }
+
+  const tokenNum = appts.length + 1;
+  const now = new Date();
+  const appt = {
+    token: tokenNum,
+    doctor: doc,
+    slot: selectedSlot,
+    name: name,
+    phone: phone,
+    age: age || '—',
+    reason: reason || 'Not specified',
+    bookedAt: now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'})
+  };
+
+  appts.push(appt);
+  saveAppointments(appts);
+
+  // Show success modal
+  document.getElementById('modal-token').textContent = String(tokenNum).padStart(2, '0');
+  document.getElementById('modal-date').textContent = now.toLocaleDateString('en-IN', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  document.getElementById('modal-summary').innerHTML =
+    `<b>👤 Patient:</b> ${name} (Age: ${appt.age})<br>
+     <b>📞 Phone:</b> ${phone}<br>
+     <b>🩺 Doctor:</b> ${doc.split('(')[0].trim()}<br>
+     <b>⏰ Time:</b> ${selectedSlot}<br>
+     <b>📋 Reason:</b> ${appt.reason}`;
+
+  document.getElementById('success-modal').classList.add('open');
+  renderSlotDots();
+}
+
+function closeModal() {
+  document.getElementById('success-modal').classList.remove('open');
+  showPage('landing');
+}
+
+function closeFullModal() {
+  document.getElementById('full-modal').classList.remove('open');
+  showPage('landing');
+}
+
+// ===================== DOCTOR LOGIN =====================
+function doctorLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+
+  if (user === 'drrahi' && pass === 'clinic123') {
+    err.style.display = 'none';
+    showPage('doctor-dashboard');
+  } else {
+    err.style.display = 'block';
+    document.getElementById('login-pass').value = '';
+  }
+}
+
+// Enter key for login
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('doctor-login').classList.contains('active')) {
+    doctorLogin();
+  }
+});
+
+// ===================== DASHBOARD =====================
+function renderDashboard() {
+  const appts = getAppointments();
+  const n = appts.length;
+
+  document.getElementById('dash-count').textContent = n + ' patient' + (n !== 1 ? 's' : '');
+  document.getElementById('bar-label').textContent = n + '/10';
+  document.getElementById('bar-fill').style.width = (n / MAX_TOKENS * 100) + '%';
+  document.getElementById('dash-date-text').textContent = new Date().toLocaleDateString('en-IN', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+  const empty = document.getElementById('dash-empty');
+  const table = document.getElementById('dash-table');
+  const rows = document.getElementById('dash-rows');
+
+  if (n === 0) {
+    empty.style.display = 'block';
+    table.style.display = 'none';
+    return;
+  }
+
+  empty.style.display = 'none';
+  table.style.display = 'block';
+  rows.innerHTML = '';
+
+  appts.forEach((a, i) => {
+    const row = document.createElement('div');
+    row.className = 'table-row';
+    row.style.animationDelay = (i * 0.05) + 's';
+    row.innerHTML = `
+      <div><div class="token-chip">${String(a.token).padStart(2,'0')}</div></div>
+      <div>
+        <div class="cell-name">${a.name}</div>
+        <div class="cell-phone" style="font-size:0.78rem;color:#999;margin-top:2px;">Age: ${a.age} | ${a.reason}</div>
+      </div>
+      <div class="cell-doc">${a.doctor.split('(')[0].trim()}</div>
+      <div><span class="cell-time">${a.slot}</span></div>
+      <div class="cell-phone">${a.phone}</div>
+    `;
+    rows.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
